@@ -37,4 +37,17 @@ describe("quake", function()
         t.keys("\\")
         assert(not panel(), "closed, not hidden")
     end)
+
+    it("runs each command on the key ttymap.keymap.set binds to its id", function()
+        ttymap.keymap.set("quake", "Y")
+        ttymap.keymap.set("quake_panel", "U")
+        require "plugin.quake"
+        t.http("earthquake.usgs.gov", feed { { 178.2, 52.354, 5.7 } })
+        ttymap.map.set_camera { lon = 178.2, lat = 52.354, zoom = 3 }
+        t.keys("Y")
+        t.step(2)
+        assert(t.screen():find("✸", 1, true), "quakes on")
+        t.keys("U")
+        assert(t.screen():find("M5.7", 1, true), "panel open")
+    end)
 end)

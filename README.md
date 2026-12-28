@@ -14,6 +14,14 @@ Open the palette with `:` and run:
 
 ![The day's quakes around the Philippines and Indonesia, with the panel](assets/quake.png)
 
+They have no keys of their own. To run one with a key, bind it to its id,
+`quake` or `quake_panel`, in your `init.lua`:
+
+```lua
+ttymap.keymap.set("quake", "e")
+ttymap.keymap.set("quake_panel", "E")
+```
+
 It has no options.
 
 ## Install
