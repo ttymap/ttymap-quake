@@ -243,11 +243,13 @@ local function toggle_panel()
 end
 
 ttymap.register_palette_command({
+    id = "quake",
     label = "Toggle quakes",
     invoke = toggle_feed,
 })
 
 ttymap.register_palette_command({
+    id = "quake_panel",
     label = "Show quake panel",
     invoke = toggle_panel,
 })
